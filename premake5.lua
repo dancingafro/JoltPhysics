@@ -83,9 +83,11 @@ project "Jolt"
 
     JoltPublicSettings()
 
-    -- Upstream: /Zc:__cplusplus /fp:except- /Zc:inline, and /fp:fast unless CROSS_PLATFORM_DETERMINISTIC
+    -- Upstream: /Zc:__cplusplus /fp:except- /Zc:inline, and /fp:fast unless CROSS_PLATFORM_DETERMINISTIC.
+    -- /fp:precise here, not upstream's /fp:fast: MSVC 14.52.37025 (2026-12-09) with /fp:fast miscompiles Jolt Release
+    -- (Physics3D_StackSettles and three more fail; 14.44 /fp:fast and 14.52 /fp:precise both pass). Retry Fast on a newer MSVC.
     buildoptions { "/Zc:__cplusplus", "/fp:except-", "/Zc:inline" }
-    floatingpoint "Fast"
+    floatingpoint "Default"
 
     filter "system:windows"
         systemversion "latest"
